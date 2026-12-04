@@ -22,7 +22,7 @@
     "types:check": "wrangler types --env-file .dev.vars.example --strict-vars=false --check"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.8",
+    "@biomejs/biome": "2.6.9",
     "@cloudflare/vitest-plugin": "1.9.2",
     "@types/node": "^26.6.6",
     "typescript": "7.0.2",

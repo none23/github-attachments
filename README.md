@@ -134,8 +134,9 @@ GitHub Actions can redeploy an existing Worker after checks pass on `main`. Pull
 
 1. Make sure the committed `wrangler.jsonc` matches your live Worker name, R2 bucket, object prefix, and retention settings. CI cannot read the local `wrangler.user.jsonc`.
 2. Create a GitHub environment named `production` and restrict deployments to the `main` branch.
-3. Add `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` as environment secrets. Use a dedicated token with Workers Scripts edit access scoped to the deployment account. The Worker keeps its existing upload secret.
-4. Set the repository Actions variable `WORKER_URL` to the deployed HTTPS URL without a trailing slash. This enables deployments and sets the target for the post-deploy health check.
+3. Create a dedicated [Cloudflare account API token](https://dash.cloudflare.com/?to=/:account/settings/api-tokens). Choose **Start from scratch**, select the deployed Worker under **Specified Workers**, and grant **Individual Workers → Editor**. The Worker keeps its existing upload secret.
+4. Add `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` as secrets in the `production` environment.
+5. Set the repository Actions variable `WORKER_URL` to the deployed HTTPS URL without a trailing slash. This enables deployments and sets the target for the post-deploy health check.
 
 ## Configuration reference
 
